@@ -1,0 +1,197 @@
+/* PlaceholderSection.css */
+.placeholder-section {
+    background: linear-gradient(135deg, 
+        rgba(0, 48, 92, 0.95) 0%, 
+        rgba(0, 84, 133, 0.9) 50%, 
+        rgba(0, 120, 180, 0.85) 100%);
+    border: 3px solid #ffe5ac;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.placeholder-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 229, 172, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 229, 172, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.placeholder-header {
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.placeholder-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+    animation: float 3s ease-in-out infinite;
+}
+
+.placeholder-header h2 {
+    color: #ffe5ac;
+    font-family: 'Pirata One', serif;
+    font-size: 28px;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 1px;
+}
+
+.placeholder-content {
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.placeholder-description {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.coming-soon {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 25px;
+    border: 2px solid rgba(255, 229, 172, 0.3);
+}
+
+.coming-soon-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.coming-soon h3 {
+    color: #ffe5ac;
+    font-family: 'Pirata One', serif;
+    font-size: 24px;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.coming-soon p {
+    color: #b8d4f0;
+    font-size: 16px;
+    margin: 0 0 20px 0;
+}
+
+.progress-bar {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    height: 8px;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 229, 172, 0.2);
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #ffe5ac, #ffd700);
+    height: 100%;
+    width: 65%;
+    border-radius: 10px;
+    animation: progress 3s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 229, 172, 0.5);
+}
+
+.progress-text {
+    color: #b8d4f0;
+    font-size: 14px;
+    margin: 10px 0 0 0;
+    font-style: italic;
+}
+
+.placeholder-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.placeholder-footer p {
+    color: #b8d4f0;
+    font-size: 14px;
+    margin: 0;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Animaciones */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes progress {
+    0% { width: 0%; }
+    50% { width: 65%; }
+    100% { width: 0%; }
+}
+
+@keyframes placeholderGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    50% { 
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+            0 0 20px rgba(255, 229, 172, 0.3);
+    }
+}
+
+.placeholder-section:hover {
+    animation: placeholderGlow 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .placeholder-section {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .placeholder-icon {
+        font-size: 40px;
+    }
+    
+    .placeholder-header h2 {
+        font-size: 24px;
+    }
+    
+    .placeholder-description {
+        font-size: 16px;
+    }
+    
+    .coming-soon {
+        padding: 20px;
+    }
+    
+    .coming-soon h3 {
+        font-size: 20px;
+    }
+}
