@@ -1,0 +1,52 @@
+.daily-user-fruit-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 40px;
+    background: linear-gradient(135deg, 
+    rgba(139, 0, 0, 0.95) 0%, 
+    rgba(178, 34, 34, 0.9) 50%, 
+    rgba(220, 20, 60, 0.85) 100%);
+    border: 3px solid #ffe5ac;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.068);
+    color: white;
+    font-family: 'Arial', sans-serif;
+    min-height: auto;
+    width: auto;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.daily-user-fruit-container h2 {
+    color: #ffe5ac;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.daily-user-fruit-card {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 25px;
+    border-radius: 15px;
+    border: 2px solid #ffe5ac;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+}
+
+.daily-user-fruit-card h3 {
+    color: #ffd700; /* Oro */
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.daily-user-fruit-card p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+.daily-user-fruit-container.error {
+    color: #ff4444;
+    border-color: #ff4444;
+}

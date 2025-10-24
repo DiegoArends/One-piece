@@ -23,7 +23,7 @@
 }
 
 .todo-header h2 {
-    color: #FFD700;
+    color: #ffe5ac;
     font-size: 2.5em;
     margin-bottom: 10px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
@@ -43,7 +43,7 @@
 .todo-input {
     flex: 1;
     padding: 15px;
-    border: 2px solid #FFD700;
+    border: 2px solid #ffe5ac;
     border-radius: 8px;
     font-size: 16px;
     background: rgba(255, 255, 255, 0.1);
@@ -57,9 +57,12 @@
 
 .todo-btn-add {
     padding: 15px 25px;
-    background: linear-gradient(45deg, #0c3175, #2869e2);
+    background: linear-gradient(135deg, 
+    rgba(0, 48, 92, 0.95) 0%, 
+    rgba(0, 84, 133, 0.9) 50%, 
+    rgba(0, 120, 180, 0.85) 100%);
     color: rgb(255, 253, 253);
-    border: none;
+    border: 2px solid #ffe5ac;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
@@ -83,7 +86,7 @@
     margin-bottom: 10px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    border-left: 4px solid #FFD700;
+    border-left: 4px solid #c4c2bb;
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
 }
@@ -168,5 +171,5 @@
 .todo-stats p {
     margin: 0;
     font-weight: bold;
-    color: #FFD700;
+    color: #f2f3f3;
 }

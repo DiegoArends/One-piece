@@ -1,11 +1,13 @@
 import './inicio.css';
 import background from '../assets/background.webp';
 import titulo from '../assets/Titulo.png';
+import sombreroLuffy from '../assets/sombrero de luffy.png'; // ← Importar imagen del sombrero de Luffy
 import { useState } from 'react';
 import TodoList from '../componets/Todo'; // ← Importar TodoList
 import DailyQuote from '../componets/DailyQuote'; // ← Importar DailyQuote
 import InternalMenu from '../componets/InternalMenu'; // ← Importar InternalMenu
 import PlaceholderSection from '../componets/PlaceholderSection'; // ← Importar PlaceholderSection
+import DailyUserFruit from '../componets/DailyUserFruit'; // ← Importar DailyUserFruit
 
 function Inicio() {
   const [currentSection, setCurrentSection] = useState(null); // ← Estado para sección actual
@@ -32,14 +34,8 @@ function Inicio() {
         return <DailyQuote />;
       case 'todos':
         return <TodoList />;
-      case 'goals':
-        return (
-          <PlaceholderSection 
-            title="Metas Semanales"
-            icon="🎯"
-            description="Establece y sigue tus objetivos semanales como un verdadero pirata"
-          />
-        );
+      case 'dailyUserFruit':
+        return <DailyUserFruit />;
       case 'treasure':
         return (
           <PlaceholderSection 
@@ -63,7 +59,8 @@ function Inicio() {
         {/* Menú principal vertical siempre visible */}
         <nav className="main-vertical-menu" aria-label="Menú principal">
           <div className="main-menu-header">
-            <h2>🏴‍☠️ ONE NAKAMA</h2>
+          <img src={sombreroLuffy} alt="Sombrero de Luffy" className="luffy-sombrero-icon" /> 
+            <h2>ONE NAKAMA</h2>
           </div>
           
           <div className="main-menu-items">
@@ -74,6 +71,13 @@ function Inicio() {
               <span className="menu-icon">🗡️</span>
               <span className="menu-label">Frase del Día</span>
             </button>
+            <button 
+              onClick={() => openSection('dailyUserFruit')} 
+              className={`main-menu-item ${currentSection === 'dailyUserFruit' ? 'active' : ''}`}
+            >
+              <span className="menu-icon">🍇</span>
+              <span className="menu-label">Fruta de Usuario</span>
+            </button>
 
             <button 
               onClick={() => openSection('todos')} 
@@ -81,14 +85,6 @@ function Inicio() {
             >
               <span className="menu-icon">📜</span>
               <span className="menu-label">Lista de Tareas</span>
-            </button>
-            
-            <button 
-              onClick={() => openSection('goals')} 
-              className={`main-menu-item ${currentSection === 'goals' ? 'active' : ''}`}
-            >
-              <span className="menu-icon">🎯</span>
-              <span className="menu-label">Metas Semanales</span>
             </button>
             
             <button 

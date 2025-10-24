@@ -34,7 +34,9 @@ app.get('/', (req, res) => {
             'GET /api/quotes': 'Ver todas las frases',
             'GET /api/quotes/daily': 'Frase del día',
             'GET /api/quotes/random': 'Frase aleatoria',
-            'POST /api/quotes': 'Crear nueva frase'
+            'POST /api/quotes': 'Crear nueva frase',
+            'GET /api/daily-user-fruits/daily': 'Fruta de usuario del día',
+            'GET /api/daily-user-fruits': 'Ver todas las frutas de usuario'
         }
     });
 });
@@ -42,6 +44,8 @@ app.get('/', (req, res) => {
 // Usar rutas de módulos
 app.use('/api/todos', todosRoutes);
 app.use('/api/quotes', quotesRoutes);
+app.use('/api/daily-user-fruits', require('./modules/dailyUserFruits/routes')(db)); // Usar rutas de frutas de usuario diarias
+// app.use('/api/goals', goalsRoutes); // Descomentar si se implementan las metas semanales
 
 // Iniciar servidor
 app.listen(PORT, () => {

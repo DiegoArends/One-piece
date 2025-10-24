@@ -221,27 +221,35 @@ button.menu-item {
     rgba(0, 120, 180, 0.85) 100%);
   border: 2px solid #ffe5ac;
   border-radius: 12px;
-  padding: 150px 100px;
+  padding: 20px 100px 150px 100px; /* Reducido el padding superior */
   box-shadow: 
     0 6px 20px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   z-index: 100;
-  width: 500px;
+  width: 300px;
 }
 
 .main-menu-header {
   text-align: center;
-  margin-bottom: 12px;
+  margin-bottom: 0; /* Reducido el margen inferior */
 }
 
 .main-menu-header h2 {
   color: #ffe5ac;
   font-family: 'Pirata One', serif;
-  font-size: 40px;
+  font-size: 2.4rem;
   margin-top: -20px;
+  margin-bottom: 50px; 
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+}
+
+.luffy-sombrero-icon {
+  width: 150px; /* Ajustar el tamaño del sombrero */
+  height: auto;
+  margin-bottom: 0; 
+  margin-top: -50px; /* Ajustar para subir más el sombrero */
 }
 
 .main-menu-items {
@@ -374,5 +382,10 @@ button.menu-item {
   
   .main-menu-header h2 {
     font-size: 10px;
+  }
+
+  .luffy-sombrero-icon {
+    width: 20px;
+    margin-right: 3px;
   }
 }

@@ -4,15 +4,15 @@ import './InternalMenu.css';
 function InternalMenu({ currentSection, onNavigate, onClose }) {
     const menuItems = [
         { id: 'quotes', label: 'Frase del Día', icon: '🗡️' },
+        { id: 'dailyUserFruit', label: 'Fruta de Usuario', icon: '🍇' },
         { id: 'todos', label: 'Lista de Tareas', icon: '📜' },
-        { id: 'goals', label: 'Metas Semanales', icon: '🎯' },
         { id: 'treasure', label: 'Baúl del Nakama', icon: '💰' }
     ];
 
     return (
         <div className="internal-menu">
             <div className="internal-menu-header">
-                <h3>🏴‍☠️ Navegación Pirata</h3>
+                <h3>Hola, Nakama!</h3>
                 <button 
                     className="internal-menu-close"
                     onClick={onClose}
@@ -35,9 +35,6 @@ function InternalMenu({ currentSection, onNavigate, onClose }) {
                 ))}
             </div>
             
-            <div className="internal-menu-footer">
-                <p>💡 Navega entre secciones sin cerrar</p>
-            </div>
         </div>
     );
 }

@@ -263,6 +263,15 @@ class Database {
         this.db.run("DELETE FROM todos WHERE id = ?", [id], callback);
     }
 
+    // Métodos para user_fruits
+    getDailyUserFruit(dayOfYear, callback) {
+        this.db.get('SELECT * FROM user_fruits WHERE id = ?', [dayOfYear], callback);
+    }
+
+    getAllUserFruits(callback) {
+        this.db.all('SELECT * FROM user_fruits', callback);
+    }
+
     // Cerrar conexión
     close() {
         this.db.close((err) => {
