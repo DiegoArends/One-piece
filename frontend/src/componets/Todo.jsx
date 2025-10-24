@@ -129,14 +129,14 @@ function TodoList() {
                     className="todo-input"
                 />
                 <button type="submit" className="todo-btn-add">
-                    ⚓ Agregar Aventura
+                    Agregar Aventura
                 </button>
             </form>
 
             {/* Lista de todos */}
             <div className="todo-list">
                 {loading ? (
-                    <div className="loading">🚢 Cargando aventuras...</div>
+                    <div className="loading">Cargando aventuras...</div>
                 ) : todos.length === 0 ? (
                     <div className="empty-state">
                         <p>🏴‍☠️ No hay aventuras registradas</p>
@@ -159,7 +159,7 @@ function TodoList() {
                                 onClick={() => deleteTodo(todo.id)}
                                 className="todo-btn-delete"
                             >
-                                🗑️
+                                ☠️
                             </button>
                         </div>
                     ))

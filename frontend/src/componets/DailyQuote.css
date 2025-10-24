@@ -1,0 +1,226 @@
+/* DailyQuote.css */
+.quote-container {
+    background: linear-gradient(135deg, 
+        rgba(0, 48, 92, 0.95) 0%, 
+        rgba(0, 84, 133, 0.9) 50%, 
+        rgba(0, 120, 180, 0.85) 100%);
+    border: 3px solid #ffe5ac;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.quote-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 229, 172, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 229, 172, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.quote-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-header h2 {
+    color: #FFD700;
+    font-family: 'Arial', sans-serif;
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 1px;
+}
+
+.quote-header p {
+    color: #b8d4f0;
+    font-size: 16px;
+    margin: 0;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.quote-content {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.quote-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quote-text {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 500;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    border-left: 4px solid #ffe5ac;
+    position: relative;
+}
+
+.quote-text::before {
+    content: "❝";
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 40px;
+    color: #ffe5ac;
+    opacity: 0.7;
+}
+
+.quote-text::after {
+    content: "❞";
+    position: absolute;
+    bottom: -20px;
+    right: 10px;
+    font-size: 40px;
+    color: #ffe5ac;
+    opacity: 0.7;
+}
+
+.quote-author {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.author-name {
+    display: block;
+    color: #ffe5ac;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Pirata One', serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    margin-bottom: 5px;
+}
+
+.episode-info {
+    display: block;
+    color: #b8d4f0;
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.arc-info {
+    display: block;
+    color: #ffe5ac;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 3px;
+    opacity: 0.9;
+}
+
+.quote-actions {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.quote-btn-new {
+    background: linear-gradient(45deg, #c51212, #ff4444);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(197, 18, 18, 0.3);
+    font-family: 'Pirata One', serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.quote-btn-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(197, 18, 18, 0.4);
+    background: linear-gradient(45deg, #ff4444, #ff6666);
+}
+
+.quote-btn-new:active {
+    transform: translateY(0);
+}
+
+.quote-info {
+    color: #b8d4f0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.quote-info p {
+    margin: 5px 0;
+    opacity: 0.8;
+}
+
+.loading {
+    text-align: center;
+    color: #ffe5ac;
+    font-size: 18px;
+    padding: 40px;
+    font-family: 'Pirata One', serif;
+}
+
+/* Animaciones adicionales */
+@keyframes quoteGlow {
+    0%, 100% { 
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    50% { 
+        box-shadow: 
+            0 10px 30px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+            0 0 20px rgba(255, 229, 172, 0.3);
+    }
+}
+
+.quote-container:hover {
+    animation: quoteGlow 2s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .quote-container {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .quote-text {
+        font-size: 18px;
+        padding: 15px;
+    }
+    
+    .quote-header h2 {
+        font-size: 24px;
+    }
+    
+    .author-name {
+        font-size: 18px;
+    }
+}

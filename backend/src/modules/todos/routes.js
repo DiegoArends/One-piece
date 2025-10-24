@@ -2,14 +2,17 @@
 const express = require('express');
 const router = express.Router();
 
-// Datos temporales (luego usaremos base de datos)
-let todos = [
-    { id: 1, title: 'Entrenar Haki de Armadura', completed: false, priority: 'high', createdAt: new Date() },
-    { id: 2, title: 'Buscar el Road Poneglyph', completed: false, priority: 'high', createdAt: new Date() },
-    { id: 3, title: 'Cocinar para la tripulación', completed: true, priority: 'medium', createdAt: new Date() }
-];
+// Usar la instancia de base de datos del archivo principal
+let db = null;
 
-let nextId = 4;
+// Función para obtener la instancia de la base de datos
+const getDatabase = () => {
+    if (!db) {
+        const Database = require('../../database/database');
+        db = new Database();
+    }
+    return db;
+};
 
 // ===== RUTAS DEL MÓDULO TODOS =====
 
@@ -17,25 +20,37 @@ let nextId = 4;
 router.get('/', (req, res) => {
     const { completed, priority } = req.query;
     
-    let filteredTodos = todos;
+    let query = "SELECT * FROM todos WHERE 1=1";
+    let params = [];
     
     // Filtrar por completado si se especifica
     if (completed !== undefined) {
-        filteredTodos = filteredTodos.filter(todo => 
-            todo.completed === (completed === 'true')
-        );
+        query += " AND completed = ?";
+        params.push(completed === 'true' ? 1 : 0);
     }
     
     // Filtrar por prioridad si se especifica
     if (priority) {
-        filteredTodos = filteredTodos.filter(todo => todo.priority === priority);
+        query += " AND priority = ?";
+        params.push(priority);
     }
     
-    res.json({
-        success: true,
-        data: filteredTodos,
-        count: filteredTodos.length,
-        filters: { completed, priority }
+    query += " ORDER BY created_at DESC";
+    
+    getDatabase().db.all(query, params, (err, rows) => {
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                error: 'Error obteniendo aventuras: ' + err.message
+            });
+        }
+        
+        res.json({
+            success: true,
+            data: rows,
+            count: rows.length,
+            filters: { completed, priority }
+        });
     });
 });
 
@@ -46,80 +61,126 @@ router.post('/', (req, res) => {
     if (!title || title.trim() === '') {
         return res.status(400).json({
             success: false,
-            error: 'El título es requerido'
+            error: 'El título de la aventura es requerido'
         });
     }
     
-    const newTodo = {
-        id: nextId++,
-        title: title.trim(),
-        completed: false,
-        priority: priority,
-        createdAt: new Date()
-    };
-    
-    todos.push(newTodo);
-    
-    res.status(201).json({
-        success: true,
-        data: newTodo,
-        message: 'Nueva aventura agregada a la lista!'
+    getDatabase().addTodo({ title: title.trim(), priority }, function(err) {
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                error: 'Error creando aventura: ' + err.message
+            });
+        }
+        
+        // Obtener la aventura creada con su ID
+        getDatabase().db.get("SELECT * FROM todos WHERE id = ?", [this.lastID], (err, row) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    error: 'Error obteniendo aventura creada: ' + err.message
+                });
+            }
+            
+            res.status(201).json({
+                success: true,
+                data: row,
+                message: '¡Nueva aventura agregada al log!'
+            });
+        });
     });
 });
 
-// PUT /api/todos/:id - Actualizar tarea
-router.put('/:id', (req, res) => {
-    const { id } = req.params;
-    const { title, completed, priority } = req.body;
+// PUT /api/todos/update - Actualizar tarea (mantener compatibilidad con frontend)
+router.put('/update', (req, res) => {
+    const { id, title, completed, priority } = req.body;
     
-    const todoIndex = todos.findIndex(todo => todo.id === parseInt(id));
-    
-    if (todoIndex === -1) {
-        return res.status(404).json({
+    if (!id) {
+        return res.status(400).json({
             success: false,
-            error: 'Aventura no encontrada'
+            error: 'ID es requerido'
         });
     }
     
-    // Actualizar campos
-    if (title !== undefined && title.trim() !== '') {
-        todos[todoIndex].title = title.trim();
-    }
-    if (completed !== undefined) {
-        todos[todoIndex].completed = Boolean(completed);
-    }
-    if (priority !== undefined) {
-        todos[todoIndex].priority = priority;
-    }
+    const updates = {};
+    if (title !== undefined) updates.title = title;
+    if (completed !== undefined) updates.completed = completed;
+    if (priority !== undefined) updates.priority = priority;
     
-    todos[todoIndex].updatedAt = new Date();
-    
-    res.json({
-        success: true,
-        data: todos[todoIndex],
-        message: completed ? 'Aventura completada!' : 'Aventura actualizada!'
+    getDatabase().updateTodo(parseInt(id), updates, function(err) {
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                error: 'Error actualizando aventura: ' + err.message
+            });
+        }
+        
+        // Obtener la aventura actualizada
+        getDatabase().db.get("SELECT * FROM todos WHERE id = ?", [parseInt(id)], (err, row) => {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    error: 'Error obteniendo aventura actualizada: ' + err.message
+                });
+            }
+            
+            if (!row) {
+                return res.status(404).json({
+                    success: false,
+                    error: 'Aventura no encontrada'
+                });
+            }
+            
+            res.json({
+                success: true,
+                data: row,
+                message: completed ? '¡Aventura completada!' : 'Aventura actualizada'
+            });
+        });
     });
 });
 
-// DELETE /api/todos/:id - Eliminar tarea
-router.delete('/:id', (req, res) => {
-    const { id } = req.params;
+// DELETE /api/todos/delete - Eliminar tarea (mantener compatibilidad con frontend)
+router.delete('/delete', (req, res) => {
+    const { id } = req.body;
     
-    const todoIndex = todos.findIndex(todo => todo.id === parseInt(id));
-    
-    if (todoIndex === -1) {
-        return res.status(404).json({
+    if (!id) {
+        return res.status(400).json({
             success: false,
-            error: 'Aventura no encontrada'
+            error: 'ID es requerido'
         });
     }
     
-    const deletedTodo = todos.splice(todoIndex, 1)[0];
-    
-    res.json({
-        success: true,
-        data: deletedTodo,
-        message: 'Aventura eliminada del log de navegación'
+    // Verificar que la aventura existe
+    db.db.get("SELECT * FROM todos WHERE id = ?", [parseInt(id)], (err, row) => {
+        if (err) {
+            return res.status(500).json({
+                success: false,
+                error: 'Error verificando aventura: ' + err.message
+            });
+        }
+        
+        if (!row) {
+            return res.status(404).json({
+                success: false,
+                error: 'Aventura no encontrada'
+            });
+        }
+        
+        getDatabase().deleteTodo(parseInt(id), function(err) {
+            if (err) {
+                return res.status(500).json({
+                    success: false,
+                    error: 'Error eliminando aventura: ' + err.message
+                });
+            }
+            
+            res.json({
+                success: true,
+                data: row,
+                message: 'Aventura eliminada del log'
+            });
+        });
     });
 });
 

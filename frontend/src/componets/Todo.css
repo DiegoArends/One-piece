@@ -3,7 +3,11 @@
     max-width: 100%;
     margin: 0 auto;
     padding: 40px;
-    background: linear-gradient(135deg, #a08334 0%, #3ba3d3 100%);
+    background: linear-gradient(135deg, 
+    rgba(0, 48, 92, 0.95) 0%, 
+    rgba(0, 84, 133, 0.9) 50%, 
+    rgba(0, 120, 180, 0.85) 100%);
+    border: 3px solid #ffe5ac;
     border-radius: 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.068);
     color: white;
@@ -26,7 +30,7 @@
 }
 
 .todo-header p {
-    color: #E6E6FA;
+    color: #ffffff;
     font-size: 1.1em;
 }
 
@@ -53,8 +57,8 @@
 
 .todo-btn-add {
     padding: 15px 25px;
-    background: linear-gradient(45deg, #FF6B35, #e7361f);
-    color: white;
+    background: linear-gradient(45deg, #0c3175, #2869e2);
+    color: rgb(255, 253, 253);
     border: none;
     border-radius: 8px;
     font-weight: bold;
@@ -126,7 +130,7 @@
 }
 
 .todo-btn-delete {
-    background: #f44336;
+    background: #c51212;
     color: white;
     border: none;
     padding: 8px 12px;
@@ -136,7 +140,7 @@
 }
 
 .todo-btn-delete:hover {
-    background: #d32f2f;
+    background: #fa0000;
 }
 
 .loading {
