@@ -53,6 +53,22 @@ class Database {
                 console.log('✅ Tabla todos creada/verificada');
             }
         });
+
+        // Tabla para los pensamientos/cartas del usuario (Nakama Thoughts)
+        this.db.run(`
+            CREATE TABLE IF NOT EXISTS nakama_thoughts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                content TEXT NOT NULL,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        `, (err) => {
+            if (err) {
+                console.error('❌ Error creando tabla nakama_thoughts:', err);
+            } else {
+                console.log('✅ Tabla nakama_thoughts creada/verificada');
+            }
+        });
     }
 
     // Poblar la base de datos con frases iniciales
@@ -261,6 +277,33 @@ class Database {
 
     deleteTodo(id, callback) {
         this.db.run("DELETE FROM todos WHERE id = ?", [id], callback);
+    }
+
+    // Métodos para nakama_thoughts
+    getAllNakamaThoughts(callback) {
+        this.db.all("SELECT * FROM nakama_thoughts ORDER BY created_at DESC", callback);
+    }
+
+    getNakamaThoughtById(id, callback) {
+        this.db.get("SELECT * FROM nakama_thoughts WHERE id = ?", [id], callback);
+    }
+
+    createNakamaThought(content, callback) {
+        this.db.run(`
+            INSERT INTO nakama_thoughts (content)
+            VALUES (?)
+        `, [content], callback);
+    }
+
+    updateNakamaThought(id, content, callback) {
+        this.db.run(`
+            UPDATE nakama_thoughts SET content = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        `, [content, id], callback);
+    }
+
+    deleteNakamaThought(id, callback) {
+        this.db.run("DELETE FROM nakama_thoughts WHERE id = ?", [id], callback);
     }
 
     // Métodos para user_fruits

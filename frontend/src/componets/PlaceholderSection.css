@@ -1,9 +1,9 @@
 /* PlaceholderSection.css */
 .placeholder-section {
     background: linear-gradient(135deg, 
-        rgba(0, 48, 92, 0.95) 0%, 
-        rgba(0, 84, 133, 0.9) 50%, 
-        rgba(0, 120, 180, 0.85) 100%);
+    rgba(0, 48, 92, 0.438) 0%, 
+    rgba(0, 84, 133, 0.589) 50%, 
+    rgba(0, 120, 180, 0.85) 100%);
     border: 3px solid #ffe5ac;
     border-radius: 20px;
     padding: 30px;

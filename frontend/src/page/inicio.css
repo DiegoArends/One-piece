@@ -66,9 +66,6 @@
 }
 
 
-/* Estilos del menú flotante eliminados - ya no se usa */
-
-/* Estilos del pergamino eliminados - ya no se usa */
 
 .titulo {
   z-index: 20;
@@ -101,7 +98,7 @@
   transform: translate(0, 0);
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(62, 113, 133, 0.486);
   backdrop-filter: blur(5px);
   z-index: 1000;
   display: flex;
@@ -216,12 +213,12 @@ button.menu-item {
   left: 50%;
   transform: translate(-50%, -50%);
   background: linear-gradient(135deg, 
-    rgba(0, 48, 92, 0.95) 0%, 
-    rgba(0, 84, 133, 0.9) 50%, 
+    rgba(0, 48, 92, 0.438) 0%, 
+    rgba(0, 84, 133, 0.589) 50%, 
     rgba(0, 120, 180, 0.85) 100%);
   border: 2px solid #ffe5ac;
   border-radius: 12px;
-  padding: 20px 100px 150px 100px; /* Reducido el padding superior */
+  padding: 20px 100px 150px 100px; 
   box-shadow: 
     0 6px 20px rgba(0, 0, 0, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -232,7 +229,7 @@ button.menu-item {
 
 .main-menu-header {
   text-align: center;
-  margin-bottom: 0; /* Reducido el margen inferior */
+  margin-bottom: 0;
 }
 
 .main-menu-header h2 {
@@ -246,10 +243,10 @@ button.menu-item {
 }
 
 .luffy-sombrero-icon {
-  width: 150px; /* Ajustar el tamaño del sombrero */
+  width: 150px; 
   height: auto;
   margin-bottom: 0; 
-  margin-top: -50px; /* Ajustar para subir más el sombrero */
+  margin-top: -50px;
 }
 
 .main-menu-items {
@@ -359,33 +356,36 @@ button.menu-item {
 @media (max-width: 480px) {
   .main-vertical-menu {
     width: 160px;
-    padding: 10px 8px;
+    padding: 10px 10px; /* Ajustado para mejor visibilidad */
   }
   
   .main-menu-items {
-    gap: 4px;
+    gap: 10px; /* Espacio entre elementos del menú */
   }
   
   .main-menu-item {
-    padding: 6px 8px;
-    font-size: 10px;
-    gap: 6px;
+    padding: 8px 5px; /* Relleno ajustado */
+    font-size: 15px; /* Tamaño de fuente reducido */
+    gap: 5px; /* Espacio entre icono y texto */
   }
   
   .main-menu-item .menu-icon {
-    font-size: 12px;
+    font-size: 16px; /* Tamaño de icono reducido */
   }
   
   .main-menu-item .menu-label {
-    font-size: 9px;
+    font-size: 11px; /* Tamaño de etiqueta ajustado para legibilidad */
   }
   
   .main-menu-header h2 {
-    font-size: 10px;
+    font-size: 16px; /* Tamaño de título reducido */
   }
 
   .luffy-sombrero-icon {
-    width: 20px;
-    margin-right: 3px;
+    width: 60px; /* Tamaño del sombrero reducido */
+    margin-right: 2px;
   }
+
+
+  
 }

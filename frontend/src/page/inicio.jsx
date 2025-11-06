@@ -1,5 +1,5 @@
 import './inicio.css';
-import background from '../assets/background.webp';
+import background from '../assets/another-background.jpg';
 import titulo from '../assets/Titulo.png';
 import sombreroLuffy from '../assets/sombrero de luffy.png'; // ← Importar imagen del sombrero de Luffy
 import { useState } from 'react';
@@ -8,6 +8,7 @@ import DailyQuote from '../componets/DailyQuote'; // ← Importar DailyQuote
 import InternalMenu from '../componets/InternalMenu'; // ← Importar InternalMenu
 import PlaceholderSection from '../componets/PlaceholderSection'; // ← Importar PlaceholderSection
 import DailyUserFruit from '../componets/DailyUserFruit'; // ← Importar DailyUserFruit
+import NakamaThoughts from '../componets/NakamaThoughts'; // ← Importar NakamaThoughts
 
 function Inicio() {
   const [currentSection, setCurrentSection] = useState(null); // ← Estado para sección actual
@@ -37,13 +38,7 @@ function Inicio() {
       case 'dailyUserFruit':
         return <DailyUserFruit />;
       case 'treasure':
-        return (
-          <PlaceholderSection 
-            title="Baúl del Nakama"
-            icon="💰"
-            description="Guarda tus tesoros y logros más preciados"
-          />
-        );
+        return <NakamaThoughts />;
       default:
         return null;
     }

@@ -6,6 +6,7 @@ const Database = require('./database/database');
 // Importar rutas de módulos
 const todosRoutes = require('./modules/todos/routes');
 const quotesRoutes = require('./modules/dailyQuotes/routes');
+const nakamaThoughtsRoutes = require('./modules/nakamaThoughts/routes');
 
 console.log('Iniciando servidor One Piece...');
 
@@ -36,7 +37,12 @@ app.get('/', (req, res) => {
             'GET /api/quotes/random': 'Frase aleatoria',
             'POST /api/quotes': 'Crear nueva frase',
             'GET /api/daily-user-fruits/daily': 'Fruta de usuario del día',
-            'GET /api/daily-user-fruits': 'Ver todas las frutas de usuario'
+            'GET /api/daily-user-fruits': 'Ver todas las frutas de usuario',
+            'GET /api/nakama-thoughts': 'Ver todos los pensamientos/cartas',
+            'GET /api/nakama-thoughts/:id': 'Ver un pensamiento/carta por ID',
+            'POST /api/nakama-thoughts': 'Crear nuevo pensamiento/carta',
+            'PUT /api/nakama-thoughts/:id': 'Actualizar pensamiento/carta',
+            'DELETE /api/nakama-thoughts/:id': 'Eliminar pensamiento/carta'
         }
     });
 });
@@ -45,6 +51,7 @@ app.get('/', (req, res) => {
 app.use('/api/todos', todosRoutes);
 app.use('/api/quotes', quotesRoutes);
 app.use('/api/daily-user-fruits', require('./modules/dailyUserFruits/routes')(db)); // Usar rutas de frutas de usuario diarias
+app.use('/api/nakama-thoughts', nakamaThoughtsRoutes(db));
 // app.use('/api/goals', goalsRoutes); // Descomentar si se implementan las metas semanales
 
 // Iniciar servidor
